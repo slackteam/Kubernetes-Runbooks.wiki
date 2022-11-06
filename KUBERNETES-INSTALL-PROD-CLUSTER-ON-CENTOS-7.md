@@ -34,6 +34,7 @@ LOAD SYSTEMCTL CONFIG
 
 `sysctl --system`
 
+## Add kubnenetes repository. 
 cat <<EOF | sudo tee /etc/yum.repos.d/kubernetes.repo
 [kubernetes]
 name=Kubernetes
