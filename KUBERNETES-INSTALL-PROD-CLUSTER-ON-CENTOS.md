@@ -16,8 +16,11 @@ firewall-cmd --permanent --add-port=6443/tcp firewall-cmd --permanent --add-port
 Letting iptables see bridged traffic.
  
 `cat <<EOF | sudo tee /etc/sysctl.d/k8s.conf `
+
 `net.bridge.bridge-nf-call-ip6tables = 1 `
+
 `net.bridge.bridge-nf-call-iptables = 1 `
+
 `EOF `
 
 LOAD SYSTEMCTL CONFIG
