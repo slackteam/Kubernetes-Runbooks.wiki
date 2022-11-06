@@ -4,13 +4,23 @@ VIDEO BY TUNE TO LINUX HERE:https://www.youtube.com/watch?v=E3h8_MJmkVU**
 PREREQUISITES
 Hardware requirement: 2 CPU and 2 GB RAM
 
-Set hostname and update /etc/host file for local name resolution. hostnamectl set-hostname kube-master
+Set hostname and update /etc/host file for local name resolution. 
+hostnamectl set-hostname kube-master
 
-Disable swap. vi /etc/fstab swapoff -a
+Disable swap. 
+vi /etc/fstab swapoff -a
 
-Add firewall rules for kubernetes service endpoint & kubelet. firewall-cmd --permanent --add-port=6443/tcp firewall-cmd --permanent --add-port=10250/tcp
+Add firewall rules for kubernetes service endpoint & kubelet. 
+firewall-cmd --permanent --add-port=6443/tcp firewall-cmd --permanent --add-port=10250/tcp
 
-Letting iptables see bridged traffic. cat <<EOF | sudo tee /etc/sysctl.d/k8s.conf net.bridge.bridge-nf-call-ip6tables = 1 net.bridge.bridge-nf-call-iptables = 1 EOF sysctl --system
+Letting iptables see bridged traffic. 
+cat <<EOF | sudo tee /etc/sysctl.d/k8s.conf 
+net.bridge.bridge-nf-call-ip6tables = 1 
+net.bridge.bridge-nf-call-iptables = 1 
+EOF 
+
+LOAD SYSTEMCTL CONFIG
+`sysctl --system`
 
 Add kubnenetes repository. cat <<EOF | sudo tee /etc/yum.repos.d/kubernetes.repo [kubernetes] name=Kubernetes baseurl=[https://packages.cloud.google.com/yum/repos/kubernetes-el7-\$basearch](https://packages.cloud.google.com/yum/repos/kubernetes-el7-%5C%24basearch) enabled=1 gpgcheck=1 repo_gpgcheck=1 gpgkey=https://packages.cloud.google.com/yum/doc/yum-key.gpg https://packages.cloud.google.com/yum/doc/rpm-package-key.gpg exclude=kubelet kubeadm kubectl EOF
 
