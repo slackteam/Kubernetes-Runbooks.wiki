@@ -4,15 +4,18 @@ VIDEO BY TUNE TO LINUX HERE:https://www.youtube.com/watch?v=E3h8_MJmkVU**
 # **PREREQUISITES**
 Hardware requirement: 2 CPU and 2 GB RAM
 
-Set hostname and update /etc/host file for local name resolution. 
+Set hostname and update /etc/host file for local name resolution.
+
 `hostnamectl set-hostname kube-master`
 
-Disable swap. 
+Disable swap.
+ 
 `vi /etc/fstab `
 
 `swapoff -a`
 
-Add firewall rules for kubernetes service endpoint & kubelet. 
+Add firewall rules for kubernetes service endpoint & kubelet.
+ 
 `firewall-cmd --permanent --add-port=6443/tcp `
 
 `firewall-cmd --permanent --add-port=10250/tcp`
