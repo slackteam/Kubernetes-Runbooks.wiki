@@ -6,21 +6,30 @@ Hardware requirement: 2 CPU and 2 GB RAM
 
 Set hostname and update /etc/host file for local name resolution.
 
-`hostnamectl set-hostname kube-master`
+`sudo hostnamectl set-hostname kube-master`
 
-Disable swap.
+`sudo hostnamectl set-hostname kube-worker`
+
+Add worker and master hostname to each node hosts file.
+
+`sudo vi /etc/hosts`
+
+
+Disable swap on all nodes.
  
-`vi /etc/fstab `
+`sudo vi /etc/fstab `
 
-`swapoff -a`
+Then run...
+
+`sudo swapoff -a`
 
 Add firewall rules for kubernetes service endpoint & kubelet.
  
-`firewall-cmd --permanent --add-port=6443/tcp `
+`sudo firewall-cmd --permanent --add-port=6443/tcp `
 
-`firewall-cmd --permanent --add-port=10250/tcp`
+`sudo firewall-cmd --permanent --add-port=10250/tcp`
 
-Letting iptables see bridged traffic.
+Letting iptables see bridged traffi on all nodes...
  
 `cat <<EOF | sudo tee /etc/sysctl.d/k8s.conf `
 
@@ -117,10 +126,6 @@ LAUNCH CLUSTER
 
 kubeadm init --pod-network-cidr 10.244.0.0/16 --apiserver-advertise-address=192.168.99.112 
 
-APPLY CNI CONTAINER PER:https://kubernetes.io//docs/concepts/cluster-administration/addons/
-kubectl apply -f https://github.com/weaveworks/weave/releases/download/v2.8.1/weave-daemonset-k8s.yaml
-
-
 To start using your cluster, you need to run the following as a regular user:
 
 mkdir -p $HOME/.kube
@@ -131,10 +136,14 @@ You should now deploy a Pod network to the cluster.
 Run "kubectl apply -f [podnetwork].yaml" with one of the options listed at:
 /docs/concepts/cluster-administration/addons/
 
+1. APPLY CNI CONTAINER PER:
+
+`https://kubernetes.io//docs/concepts/cluster-administration/addons/ kubectl apply -f https://github.com/weaveworks/weave/releases/download/v2.8.1/weave-daemonset-k8s.yaml`
+
 You can now join any number of machines by running the following on each node
 as root:
 
-kubeadm join <control-plane-host>:<control-plane-port> --token <token> --discovery-token-ca-cert-hash sha256:<hash>
+`kubeadm join <control-plane-host>:<control-plane-port> --token <token> --discovery-token-ca-cert-hash sha256:<hash>`
 
 TAB COMPLETION
 yum install bash-completion echo "source <(kubectl completion bash)" >> ~/.bashrc
