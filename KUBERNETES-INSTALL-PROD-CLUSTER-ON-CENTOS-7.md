@@ -183,15 +183,15 @@ To build for a specific architecture, add ARCH= as an argument, where ARCH is a 
 `systemctl enable --now cri-docker.socket`
 
 
-LAUNCH CLUSTER
+### LAUNCH CLUSTER
 
-kubeadm init --pod-network-cidr 10.244.0.0/16 --apiserver-advertise-address=192.xxx.xxx.xxx <=== master node ip address
+`kubeadm init --pod-network-cidr 10.244.0.0/16 --apiserver-advertise-address=192.xxx.xxx.xxx <=== master node ip address`
 
 To start using your cluster, you need to run the following as a regular user:
 
-mkdir -p $HOME/.kube
-sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
-sudo chown $(id -u):$(id -g) $HOME/.kube/config
+`mkdir -p $HOME/.kube`
+`sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config`
+`sudo chown $(id -u):$(id -g) $HOME/.kube/config`
 
 You should now deploy a Pod network to the cluster.
 Run "kubectl apply -f [podnetwork].yaml" with one of the options listed at:
@@ -207,5 +207,5 @@ as root:
 `kubeadm join <control-plane-host>:<control-plane-port> --token <token> --discovery-token-ca-cert-hash sha256:<hash>`
 
 optional TAB COMPLETION
-yum install bash-completion echo "source <(kubectl completion bash)" >> ~/.bashrc
+`yum install bash-completion echo "source <(kubectl completion bash)" >> ~/.bashrc`
 
