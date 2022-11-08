@@ -82,22 +82,33 @@ sudo systemctl enable --now kubelet
 
 ### Add Docker repository and and install docker on all nodes...
 
-`sudo yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo && sudo yum update -y && yum install containerd.io docker-ce docker-ce-cli`
+`sudo yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo && sudo yum update -y && sudo yum install containerd.io docker-ce docker-ce-cli`
 
 Create a overlay2 docker configuration file. 
 
 `mkdir /etc/docker`
+
 `cat > /etc/docker/daemon.json <<EOF`
+
 `{` 
+
   `"exec-opts": ["native.cgroupdriver=systemd"],`
+
   `"log-driver": "json-file",`
+
   `"log-opts":`
+
    { 
 `    "max-size": "100m" },`
+
 `    "storage-driver": "overlay2",`
+
 `    "storage-opts": [ "overlay2.override_kernel_check=true" ]`
-`} `
+
+`}`
+
 `EOF`
+
 
 Add docker to systemd. mkdir -p /etc/systemd/system/docker.service.d systemctl daemon-reload systemctl restart docker systemctl enable docker
 
