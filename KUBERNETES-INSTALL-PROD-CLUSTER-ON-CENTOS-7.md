@@ -41,7 +41,7 @@ Letting iptables see bridged traffi on all nodes...
 
 LOAD SYSTEMCTL CONFIG
 
-`sysctl --system`
+`sudo sysctl --system`
 
 ## Add kubnenetes repository. 
 
