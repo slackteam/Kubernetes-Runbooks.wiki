@@ -39,7 +39,7 @@ Letting iptables see bridged traffi on all nodes...
 
 `EOF `
 
-LOAD SYSTEMCTL CONFIG
+LOAD SYSTEMCTL CONFIG on all nodes...
 
 `sudo sysctl --system`
 
@@ -74,21 +74,21 @@ Install helpftl utilities on all nodes...
 
 `sudo yum install -y yum-utils device-mapper--persistent-data lvm2`
 
-### Install kubelet kubeadm and kubectl on all nodes.
+Install kubelet kubeadm and kubectl and start kubelet on all nodes.
 
-`sudo yum install -y kubelet kubeadm kubectl --disableexcludes=kubernetes`
+sudo yum install -y kubelet kubeadm kubectl --disableexcludes=kubernetes
 
-`sudo systemctl enable --now kubelet`
+sudo systemctl enable --now kubelet
 
 ### Add Docker repository and and install docker on all nodes...
 
 `sudo yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo && sudo yum update -y && sudo yum install containerd.io docker-ce docker-ce-cli`
 
-Create a overlay2 docker configuration file. 
+Create a overlay2 docker configuration file. You may need to su to root.
 
-`sudo mkdir /etc/docker`
+`mkdir /etc/docker`
 
-`sudo cat > /etc/docker/daemon.json <<EOF`
+`cat > /etc/docker/daemon.json <<EOF`
 
 `{` 
 
@@ -110,11 +110,20 @@ Create a overlay2 docker configuration file.
 `EOF`
 
 
-Add docker to systemd. mkdir -p /etc/systemd/system/docker.service.d systemctl daemon-reload systemctl restart docker systemctl enable docker
+Add docker to systemd. 
 
-Install kubeadm and other important packages.
+`mkdir -p /etc/systemd/system/docker.service.d `
 
-yum install -y kubelet kubeadm kubectl --disableexcludes=kubernetes
+`systemctl daemon-reload `
+
+`systemctl restart docker `
+
+`systemctl enable docker`
+
+
+Install kubeadm and other important packages on all nodes.
+
+sudo yum install -y kubelet kubeadm kubectl --disableexcludes=kubernetes
 
 systemctl enable --now kubelet
 
@@ -128,35 +137,55 @@ The above step creates a local directory called cri-dockerd which you will need 
 
 To build this code (in a POSIX environment):
 
-mkdir bin
+`mkdir bin
+
 VERSION=$((git describe --abbrev=0 --tags | sed -e 's/v//') || echo $(cat VERSION)-$(git log -1 --pretty='%h')) PRERELEASE=$(grep -q dev <<< "${VERSION}" && echo "pre" || echo "") REVISION=$(git log -1 --pretty='%h')
-go build -ldflags="-X github.com/Mirantis/cri-dockerd/version.Version='$VERSION}' -X github.com/Mirantis/cri-dockerd/version.PreRelease='$PRERELEASE' -X github.com/Mirantis/cri-dockerd/version.BuildTime='$BUILD_DATE' -X github.com/Mirantis/cri-dockerd/version.GitCommit='$REVISION'" -o cri-dockerd
+
+go build -ldflags="-X github.com/Mirantis/cri-dockerd/version.Version='$VERSION}' -X github.com/Mirantis/cri-dockerd/version.PreRelease='$PRERELEASE' -X github.com/Mirantis/cri-dockerd/version.BuildTime='$BUILD_DATE' -X github.com/Mirantis/cri-dockerd/version.GitCommit='$REVISION'" -o cri-dockerd`
+
 
 To build for a specific architecture, add ARCH= as an argument, where ARCH is a known build target for golang
 
-To install, on a Linux system that uses systemd, and already has Docker Engine installed
+*****To install, on a Linux system that uses systemd, and already has Docker Engine installed
 
-# Run these commands as root
+`# Run these commands as root
+
+
 ###Install GO###
+
 wget https://storage.googleapis.com/golang/getgo/installer_linux
+
 chmod +x ./installer_linux
+
 ./installer_linux
+
 source ~/.bash_profile
 
+
 cd cri-dockerd
+
 mkdir bin
+
 go build -o bin/cri-dockerd
+
 mkdir -p /usr/local/bin
+
 install -o root -g root -m 0755 bin/cri-dockerd /usr/local/bin/cri-dockerd
+
 cp -a packaging/systemd/* /etc/systemd/system
+
 sed -i -e 's,/usr/bin/cri-dockerd,/usr/local/bin/cri-dockerd,' /etc/systemd/system/cri-docker.service
+
 systemctl daemon-reload
+
 systemctl enable cri-docker.service
-systemctl enable --now cri-docker.socket
+
+systemctl enable --now cri-docker.socket`
+
 
 LAUNCH CLUSTER
 
-kubeadm init --pod-network-cidr 10.244.0.0/16 --apiserver-advertise-address=192.168.99.112 
+kubeadm init --pod-network-cidr 10.244.0.0/16 --apiserver-advertise-address=192.xxx.xxx.xxx <=== master node ip address
 
 To start using your cluster, you need to run the following as a regular user:
 
@@ -168,15 +197,15 @@ You should now deploy a Pod network to the cluster.
 Run "kubectl apply -f [podnetwork].yaml" with one of the options listed at:
 /docs/concepts/cluster-administration/addons/
 
-1. APPLY CNI CONTAINER PER:
+1. APPLY CNI CONTAINER PER: https://kubernetes.io//docs/concepts/cluster-administration/addons/ 
 
-`https://kubernetes.io//docs/concepts/cluster-administration/addons/ kubectl apply -f https://github.com/weaveworks/weave/releases/download/v2.8.1/weave-daemonset-k8s.yaml`
+`kubectl apply -f https://github.com/weaveworks/weave/releases/download/v2.8.1/weave-daemonset-k8s.yaml`
 
 You can now join any number of machines by running the following on each node
 as root:
 
 `kubeadm join <control-plane-host>:<control-plane-port> --token <token> --discovery-token-ca-cert-hash sha256:<hash>`
 
-TAB COMPLETION
+optional TAB COMPLETION
 yum install bash-completion echo "source <(kubectl completion bash)" >> ~/.bashrc
 
