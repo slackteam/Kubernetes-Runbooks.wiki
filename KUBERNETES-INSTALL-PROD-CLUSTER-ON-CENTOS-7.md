@@ -74,11 +74,11 @@ Install helpftl utilities on all nodes...
 
 `sudo yum install -y yum-utils device-mapper--persistent-data lvm2`
 
-Install kubelet kubeadm and kubectl on all nodes.
+### Install kubelet kubeadm and kubectl on all nodes.
 
-sudo yum install -y kubelet kubeadm kubectl --disableexcludes=kubernetes
+`sudo yum install -y kubelet kubeadm kubectl --disableexcludes=kubernetes`
 
-sudo systemctl enable --now kubelet
+`sudo systemctl enable --now kubelet`
 
 ### Add Docker repository and and install docker on all nodes...
 
