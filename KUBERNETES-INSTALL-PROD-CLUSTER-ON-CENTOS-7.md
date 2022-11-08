@@ -1,7 +1,7 @@
-**# ### KUBERNETES INSTALL PROD CLUSTER ON CENTOS WIKI - 
+**KUBERNETES INSTALL PROD CLUSTER ON CENTOS WIKI - **
 VIDEO BY TUNE TO LINUX HERE:https://www.youtube.com/watch?v=E3h8_MJmkVU**
 
-# **PREREQUISITES**
+### # **PREREQUISITES**
 Hardware requirement: 2 CPU and 2 GB RAM
 
 Set hostname and update /etc/host file for local name resolution.
