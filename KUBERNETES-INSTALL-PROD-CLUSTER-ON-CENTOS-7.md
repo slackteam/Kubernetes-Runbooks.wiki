@@ -86,9 +86,9 @@ sudo systemctl enable --now kubelet
 
 Create a overlay2 docker configuration file. 
 
-`mkdir /etc/docker`
+`sudo mkdir /etc/docker`
 
-`cat > /etc/docker/daemon.json <<EOF`
+`sudo cat > /etc/docker/daemon.json <<EOF`
 
 `{` 
 
