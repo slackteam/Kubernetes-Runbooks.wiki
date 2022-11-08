@@ -43,7 +43,7 @@ LOAD SYSTEMCTL CONFIG
 
 `sudo sysctl --system`
 
-## Add kubnenetes repository. 
+## Add kubnenetes repository on all nodes. 
 
 `cat <<EOF | sudo tee /etc/yum.repos.d/kubernetes.repo`
 
@@ -64,19 +64,40 @@ LOAD SYSTEMCTL CONFIG
 `EOF`
 
 
-# Set SELinux in permissive mode (effectively disabling it)
-sudo setenforce 0
-sudo sed -i 's/^SELINUX=enforcing$/SELINUX=permissive/' /etc/selinux/config
+### # Set SELinux in permissive mode (effectively disabling it) on all nodes.
+
+`sudo setenforce 0`
+
+`sudo sed -i 's/^SELINUX=enforcing$/SELINUX=permissive/' /etc/selinux/config`
+
+Install helpftl utilities on all nodes...
+
+`sudo yum install -y yum-utils device-mapper--persistent-data lvm2`
+
+Install kubelet kubeadm and kubectl on all nodes.
 
 sudo yum install -y kubelet kubeadm kubectl --disableexcludes=kubernetes
 
 sudo systemctl enable --now kubelet
 
-Install yum utility. yum install -y yum-utils device-mapper-persistent-data lvm2
+### Add Docker repository and and install docker on all nodes...
 
-Add Docker repository and and install docker yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo yum update -y && yum install containerd.io docker-ce docker-ce-cli
+`sudo yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo && sudo yum update -y && yum install containerd.io docker-ce docker-ce-cli`
 
-Create a overlay2 docker configuration file. mkdir /etc/docker cat > /etc/docker/daemon.json <<EOF { "exec-opts": ["native.cgroupdriver=systemd"], "log-driver": "json-file", "log-opts": { "max-size": "100m" }, "storage-driver": "overlay2", "storage-opts": [ "overlay2.override_kernel_check=true" ] } EOF
+Create a overlay2 docker configuration file. 
+
+`mkdir /etc/docker`
+`cat > /etc/docker/daemon.json <<EOF`
+`{` 
+  `"exec-opts": ["native.cgroupdriver=systemd"],`
+  `"log-driver": "json-file",`
+  `"log-opts":`
+   { 
+`    "max-size": "100m" },`
+`    "storage-driver": "overlay2",`
+`    "storage-opts": [ "overlay2.override_kernel_check=true" ]`
+`} `
+`EOF`
 
 Add docker to systemd. mkdir -p /etc/systemd/system/docker.service.d systemctl daemon-reload systemctl restart docker systemctl enable docker
 
