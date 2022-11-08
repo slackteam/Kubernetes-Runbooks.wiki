@@ -137,50 +137,50 @@ The above step creates a local directory called cri-dockerd which you will need 
 
 To build this code (in a POSIX environment):
 
-`mkdir bin
+`mkdir bin`
 
-VERSION=$((git describe --abbrev=0 --tags | sed -e 's/v//') || echo $(cat VERSION)-$(git log -1 --pretty='%h')) PRERELEASE=$(grep -q dev <<< "${VERSION}" && echo "pre" || echo "") REVISION=$(git log -1 --pretty='%h')
+`VERSION=$((git describe --abbrev=0 --tags | sed -e 's/v//') || echo $(cat VERSION)-$(git log -1 --pretty='%h')) PRERELEASE=$(grep -q dev <<< "${VERSION}" && echo "pre" || echo "") REVISION=$(git log -1 --pretty='%h')`
 
-go build -ldflags="-X github.com/Mirantis/cri-dockerd/version.Version='$VERSION}' -X github.com/Mirantis/cri-dockerd/version.PreRelease='$PRERELEASE' -X github.com/Mirantis/cri-dockerd/version.BuildTime='$BUILD_DATE' -X github.com/Mirantis/cri-dockerd/version.GitCommit='$REVISION'" -o cri-dockerd`
+`go build -ldflags="-X github.com/Mirantis/cri-dockerd/version.Version='$VERSION}' -X github.com/Mirantis/cri-dockerd/version.PreRelease='$PRERELEASE' -X github.com/Mirantis/cri-dockerd/version.BuildTime='$BUILD_DATE' -X github.com/Mirantis/cri-dockerd/version.GitCommit='$REVISION'" -o cri-dockerd`
 
 
 To build for a specific architecture, add ARCH= as an argument, where ARCH is a known build target for golang
 
 *****To install, on a Linux system that uses systemd, and already has Docker Engine installed
 
-`# Run these commands as root
+`# Run these commands as root`
 
 
-###Install GO###
+`###Install GO###`
 
-wget https://storage.googleapis.com/golang/getgo/installer_linux
+`wget https://storage.googleapis.com/golang/getgo/installer_linux`
 
-chmod +x ./installer_linux
+`chmod +x ./installer_linux`
 
-./installer_linux
+`./installer_linux`
 
-source ~/.bash_profile
+`source ~/.bash_profile`
 
 
-cd cri-dockerd
+`cd cri-dockerd`
 
-mkdir bin
+`mkdir bin`
 
-go build -o bin/cri-dockerd
+`go build -o bin/cri-dockerd`
 
-mkdir -p /usr/local/bin
+`mkdir -p /usr/local/bin`
 
-install -o root -g root -m 0755 bin/cri-dockerd /usr/local/bin/cri-dockerd
+`install -o root -g root -m 0755 bin/cri-dockerd /usr/local/bin/cri-dockerd`
 
-cp -a packaging/systemd/* /etc/systemd/system
+`cp -a packaging/systemd/* /etc/systemd/system`
 
-sed -i -e 's,/usr/bin/cri-dockerd,/usr/local/bin/cri-dockerd,' /etc/systemd/system/cri-docker.service
+`sed -i -e 's,/usr/bin/cri-dockerd,/usr/local/bin/cri-dockerd,' /etc/systemd/system/cri-docker.service`
 
-systemctl daemon-reload
+`systemctl daemon-reload`
 
-systemctl enable cri-docker.service
+`systemctl enable cri-docker.service`
 
-systemctl enable --now cri-docker.socket`
+`systemctl enable --now cri-docker.socket`
 
 
 LAUNCH CLUSTER
