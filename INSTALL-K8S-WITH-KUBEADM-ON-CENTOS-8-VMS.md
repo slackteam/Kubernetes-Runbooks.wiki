@@ -24,6 +24,8 @@ DNS1=192.168.1.1
 
 sudo systemctl restart NetworkManager
 
+sudo nmcli connection down enp1s0 && sudo nmcli connection up enp1s0
+
 sudo hostnamectl set-hostname kube-hq-master-slt1
 
 cat /etc/hosts
