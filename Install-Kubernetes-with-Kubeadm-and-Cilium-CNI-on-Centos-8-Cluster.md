@@ -184,5 +184,5 @@ rm /etc/containerd/config.toml
 systemctl restart containerd
 
 
-# Run kubeadm join command on nodes 
+# Run kubeadm join... command on worker nodes 
 ````
