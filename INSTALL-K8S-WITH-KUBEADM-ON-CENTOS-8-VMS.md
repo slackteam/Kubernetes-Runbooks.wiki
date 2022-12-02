@@ -127,7 +127,7 @@ cri-dockerd --help
 
 
 ################## INSTALL KUBERNETES  #################
-
+````
 cat <<EOF | sudo tee /etc/yum.repos.d/kubernetes.repo
 [kubernetes]
 name=Kubernetes
@@ -137,7 +137,7 @@ gpgcheck=1
 gpgkey=https://packages.cloud.google.com/yum/doc/rpm-package-key.gpg
 exclude=kubelet kubeadm kubectl
 EOF
-
+````
 
 sudo yum install -y kubelet kubeadm kubectl --disableexcludes=kubernetes
 
