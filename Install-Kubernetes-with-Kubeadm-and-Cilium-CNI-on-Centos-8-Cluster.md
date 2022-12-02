@@ -150,17 +150,19 @@ sudo systemctl enable --now kubelet
 
 
 ````
-
-################### CONTROL PLANE ONLY ###################
 ````
+################### CONTROL PLANE ONLY ###################
+
+#Initialize the Kubernetes cluster
 
 kubeadm init --apiserver-advertise-address kube-hq-master-slt1 --cri-socket unix:///var/run/cri-dockerd.sock
 
-To start using your cluster, you need to run the following as a regular user:
 
-  mkdir -p $HOME/.kube
-  sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
-  sudo chown $(id -u):$(id -g) $HOME/.kube/config
+#To start using your cluster, you need to run the following as a regular user:
+
+mkdir -p $HOME/.kube
+sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+sudo chown $(id -u):$(id -g) $HOME/.kube/config
 
 
 ################### CILIUM INSTALL ######################
@@ -181,6 +183,6 @@ cilium install
 rm /etc/containerd/config.toml
 systemctl restart containerd
 
-````
 
 # Run kubeadm join command on nodes 
+````
