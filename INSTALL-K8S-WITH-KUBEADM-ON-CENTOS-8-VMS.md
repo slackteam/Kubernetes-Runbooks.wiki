@@ -113,7 +113,8 @@ PATH=$PATH:/usr/local/go/bin
 
 source ~/.bash_profile
 ````
-
+#INSTALL CRI-DOCKERD
+````
 wget https://github.com/Mirantis/cri-dockerd/releases/download/v0.2.0/cri-dockerd-v0.2.0-linux-amd64.tar.gz
 
 
@@ -122,7 +123,7 @@ tar xvf cri-dockerd-v0.2.0-linux-amd64.tar.gz
 sudo mv ./cri-dockerd /usr/local/bin/
 
 cri-dockerd --help
-
+````
 
 
 ################## INSTALL KUBERNETES  #################
