@@ -1,13 +1,14 @@
-##################### HOST CONFIG ####################### 
 ````
+##################### HOST CONFIG ####################### 
+
 sudo setenforce 0
 
 sudo sed -i 's/^SELINUX=enforcing$/SELINUX=permissive/' /etc/selinux/config
 ````
 
-
-##################### CONTROL PLANE ONLY ####################### 
 ````
+##################### CONTROL PLANE ONLY ####################### 
+
 sudo firewall-cmd --permanent --add-port=6443/tcp
 
 sudo firewall-cmd --permanent --add-port=10250/tcp
@@ -20,16 +21,18 @@ sudo firewall-cmd --permanent --add-port=10259/tcp
 
 sudo firewall-cmd --permanent --add-port=10257/tcp
 ````
-
-##################### WORKER NODES ONLY ####################### 
 ````
+##################### WORKER NODES ONLY ####################### 
+
 sudo firewall-cmd --permanent --add-port=10250/tcp
 sudo firewall-cmd --permanent --add-port=30000-32767/tcp
 ````
 
+````
 #PERFORM THE FOLLOWING SETUP ON ALL NODES
 
-````
+#Static IP configuration insert correct ipv4 addr, gateway, dns
+
 sudo vi /etc/sysconfig/network-scripts/ifcfg-ens192
 
 TYPE=Ethernet  
@@ -51,17 +54,18 @@ NETMASK=255.255.255.0
 IPADDR=192.168.1.145  
 GATEWAY=192.168.1.1  
 DNS1=192.168.1.1  
-````
 
 
-````
+
+
 sudo systemctl restart NetworkManager
 
 sudo nmcli connection down ens192 && sudo nmcli connection up ens192
 
+#Configure hostname on all nodes
+
 sudo hostnamectl set-hostname kube-hq-master-slt1
-````
-````
+
 cat /etc/hosts
 
 # REPLACE WITH CORRECT IP ADDRESS AND HOSTNAME EACH LINE
@@ -71,18 +75,19 @@ sudo echo "192.168.1.124 kube-hq-master-slt1
 192.168.1.146 kube-hq-node-slt3" >> /etc/hosts 
 
 cat /etc/hosts
-````
 
-````
+#Disable swap on all nodes
+
 free -m
 
 swapoff -a
 
-sudo vi /etc/fstab
+#comment out swap file entry in /etc/fstab
+sudo vi /etc/fstab #comment out swap file entry in /etc/fstab
 
-````
+
 ########################## INSTALL DOCKER ##########################
-````
+
 sudo yum install -y yum-utils
 
 sudo yum-config-manager \
@@ -94,12 +99,12 @@ sudo yum install docker-ce docker-ce-cli containerd.io docker-compose-plugin
 sudo systemctl start docker
 
 sudo systemctl enable docker
-````
+
 
 ######################### INSTALL CRI-DOCKERD #######################
 
 #INSTALL GO LANG
-````
+
 yum install wget -y
 
 wget https://dl.google.com/go/go1.13.4.linux-amd64.tar.gz
@@ -113,9 +118,9 @@ vi ~/.bash_profile
 PATH=$PATH:/usr/local/go/bin
 
 source ~/.bash_profile
-````
+
 #INSTALL CRI-DOCKERD
-````
+
 wget https://github.com/Mirantis/cri-dockerd/releases/download/v0.2.0/cri-dockerd-v0.2.0-linux-amd64.tar.gz
 
 
@@ -124,7 +129,7 @@ tar xvf cri-dockerd-v0.2.0-linux-amd64.tar.gz
 sudo mv ./cri-dockerd /usr/local/bin/
 
 cri-dockerd --help
-````
+
 
 
 ################## INSTALL KUBERNETES  #################
