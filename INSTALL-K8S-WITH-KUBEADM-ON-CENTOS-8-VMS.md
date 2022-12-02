@@ -97,6 +97,8 @@ sudo systemctl enable docker
 
 ######################### INSTALL CRI-DOCKERD #######################
 
+#INSTALL GO LANG
+````
 yum install wget -y
 
 wget https://dl.google.com/go/go1.13.4.linux-amd64.tar.gz
@@ -110,7 +112,7 @@ vi ~/.bash_profile
 PATH=$PATH:/usr/local/go/bin
 
 source ~/.bash_profile
-
+````
 
 wget https://github.com/Mirantis/cri-dockerd/releases/download/v0.2.0/cri-dockerd-v0.2.0-linux-amd64.tar.gz
 
