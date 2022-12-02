@@ -33,25 +33,46 @@ sudo firewall-cmd --permanent --add-port=30000-32767/tcp
 sudo vi /etc/sysconfig/network-scripts/ifcfg-ens192
 
 `TYPE=Ethernet`
+
 `PROXY_METHOD=none`
+
 `BROWSER_ONLY=no`
+
 `BOOTPROTO=none`
+
 `DEFROUTE=yes`
+
 `IPV4_FAILURE_FATAL=no`
+
 `IPV6INIT=yes`
+
 `IPV6_AUTOCONF=yes`
+
 `IPV6_DEFROUTE=yes`
+
 `IPV6_FAILURE_FATAL=no`
+
 `IPV6_ADDR_GEN_MODE=eui64`
+
+
 `NAME=ens192`
+
 `UUID=2f4fd84d-d077-4117-8ff6-47e54ddc76c2`
+
 `DEVICE=ens192`
+
 `ONBOOT=yes`
+
 `PREFIX=24`
+
 `NETMASK=255.255.255.0`
+
 `IPADDR=192.168.1.145`
+
 `GATEWAY=192.168.1.1`
+
 `DNS1=192.168.1.1`
+
 
 sudo systemctl restart NetworkManager
 
