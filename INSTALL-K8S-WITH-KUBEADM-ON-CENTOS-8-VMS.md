@@ -32,7 +32,7 @@ sudo firewall-cmd --permanent --add-port=30000-32767/tcp
 
 sudo vi /etc/sysconfig/network-scripts/ifcfg-ens192
 
-`
+
 TYPE=Ethernet  
 PROXY_METHOD=none  
 BROWSER_ONLY=no  
@@ -53,7 +53,7 @@ NETMASK=255.255.255.0
 IPADDR=192.168.1.145  
 GATEWAY=192.168.1.1  
 DNS1=192.168.1.1  
-`
+
 
 
 sudo systemctl restart NetworkManager
