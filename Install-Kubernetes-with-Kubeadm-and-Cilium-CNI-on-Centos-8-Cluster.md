@@ -85,6 +85,17 @@ swapoff -a
 sudo vi /etc/fstab #comment out swap file entry in /etc/fstab
 
 
+#Allow iptables to see bridged traffic on all nodes
+
+cat <<EOF | sudo tee /etc/sysctl.d/k8s.conf
+net.bridge.bridge-nf-call-ip6tables = 1
+net.bridge.bridge-nf-call-iptables = 1
+EOF
+
+
+sudo sysctl --system
+
+
 ########################## INSTALL DOCKER ##########################
 
 sudo yum install -y yum-utils
