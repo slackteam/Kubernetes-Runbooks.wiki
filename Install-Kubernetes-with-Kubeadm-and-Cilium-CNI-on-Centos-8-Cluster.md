@@ -29,7 +29,7 @@ sudo firewall-cmd --permanent --add-port=30000-32767/tcp
 sudo setenforce 0
 
 sudo sed -i 's/^SELINUX=enforcing$/SELINUX=permissive/' /etc/selinux/config
-````
+
 
 #Static IP configuration 
 sudo vi /etc/sysconfig/network-scripts/ifcfg-ens192
