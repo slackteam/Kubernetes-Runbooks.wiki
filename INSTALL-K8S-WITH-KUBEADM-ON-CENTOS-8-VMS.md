@@ -137,13 +137,14 @@ gpgcheck=1
 gpgkey=https://packages.cloud.google.com/yum/doc/rpm-package-key.gpg
 exclude=kubelet kubeadm kubectl
 EOF
-````
+
 
 sudo yum install -y kubelet kubeadm kubectl --disableexcludes=kubernetes
 
 sudo systemctl enable --now kubelet
 
 unix:///var/run/cri-dockerd.sock
+````
 
 ################### CONTROL PLANE ONLY ###################
 
