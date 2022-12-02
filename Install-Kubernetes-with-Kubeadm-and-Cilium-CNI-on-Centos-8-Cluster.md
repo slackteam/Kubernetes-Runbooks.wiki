@@ -1,10 +1,4 @@
-````
-##################### HOST CONFIG ####################### 
 
-sudo setenforce 0
-
-sudo sed -i 's/^SELINUX=enforcing$/SELINUX=permissive/' /etc/selinux/config
-````
 
 ````
 ##################### CONTROL PLANE ONLY ####################### 
@@ -31,9 +25,16 @@ sudo firewall-cmd --permanent --add-port=30000-32767/tcp
 ````
 #PERFORM THE FOLLOWING SETUP ON ALL NODES
 
-#Static IP configuration insert correct ipv4 addr, gateway, dns
 
+sudo setenforce 0
+
+sudo sed -i 's/^SELINUX=enforcing$/SELINUX=permissive/' /etc/selinux/config
+````
+
+#Static IP configuration 
 sudo vi /etc/sysconfig/network-scripts/ifcfg-ens192
+
+#insert correct ipv4 addr, gateway, dns on ifcfg file
 
 TYPE=Ethernet  
 PROXY_METHOD=none  
@@ -54,8 +55,6 @@ NETMASK=255.255.255.0
 IPADDR=192.168.1.145  
 GATEWAY=192.168.1.1  
 DNS1=192.168.1.1  
-
-
 
 
 sudo systemctl restart NetworkManager
