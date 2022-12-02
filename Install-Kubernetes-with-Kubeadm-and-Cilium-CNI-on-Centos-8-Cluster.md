@@ -176,5 +176,7 @@ cilium install
 
 rm /etc/containerd/config.toml
 systemctl restart containerd
+
 ````
+
 # Run kubeadm join command on nodes 
