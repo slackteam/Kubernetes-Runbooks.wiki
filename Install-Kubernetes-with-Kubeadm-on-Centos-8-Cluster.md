@@ -148,6 +148,7 @@ sudo systemctl enable --now kubelet
 ````
 
 ################### CONTROL PLANE ONLY ###################
+````
 
 kubeadm init --apiserver-advertise-address kube-hq-master-slt1 --cri-socket unix:///var/run/cri-dockerd.sock
 
@@ -169,11 +170,11 @@ sudo tar xzvfC cilium-linux-${CLI_ARCH}.tar.gz /usr/local/bin
 rm cilium-linux-${CLI_ARCH}.tar.gz{,.sha256sum}
 
 cilium install
-
-
+````
+````
 ################### WORKER NODES ###################
 
 rm /etc/containerd/config.toml
 systemctl restart containerd
-
-kubeadm join... 
+````
+# Run kubeadm join command on nodes 
