@@ -7,7 +7,7 @@ sudo sed -i 's/^SELINUX=enforcing$/SELINUX=permissive/' /etc/selinux/config
 
 
 ##################### CONTROL PLANE ONLY ####################### 
-
+````
 sudo firewall-cmd --permanent --add-port=6443/tcp
 
 sudo firewall-cmd --permanent --add-port=10250/tcp
@@ -19,20 +19,19 @@ sudo firewall-cmd --permanent --add-port=2380/tcp
 sudo firewall-cmd --permanent --add-port=10259/tcp
 
 sudo firewall-cmd --permanent --add-port=10257/tcp
-
+````
 
 ##################### WORKER NODES ONLY ####################### 
-
+````
 sudo firewall-cmd --permanent --add-port=10250/tcp
 sudo firewall-cmd --permanent --add-port=30000-32767/tcp
-
+````
 
 
 (((uuidgen ens192)))
-
+````
 sudo vi /etc/sysconfig/network-scripts/ifcfg-ens192
 
-````
 TYPE=Ethernet  
 PROXY_METHOD=none  
 BROWSER_ONLY=no  
@@ -56,13 +55,14 @@ DNS1=192.168.1.1
 ````
 
 
-
+````
 sudo systemctl restart NetworkManager
 
 sudo nmcli connection down ens192 && sudo nmcli connection up ens192
 
 sudo hostnamectl set-hostname kube-hq-master-slt1
-
+````
+````
 cat /etc/hosts
 
 sudo echo "192.168.1.124 kube-hq-master-slt1
@@ -71,14 +71,16 @@ sudo echo "192.168.1.124 kube-hq-master-slt1
 192.168.1.146 kube-hq-node-slt3" >> /etc/hosts 
 
 cat /etc/hosts
+````
 
+````
 free -m
 
 swapoff -a
 
 sudo vi /etc/fstab
 
-
+````
 ########################## INSTALL DOCKER ##########################
 
 sudo yum install -y yum-utils
