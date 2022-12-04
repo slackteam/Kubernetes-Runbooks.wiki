@@ -26,11 +26,6 @@ sudo firewall-cmd --permanent --add-port=30000-32767/tcp
 #PERFORM THE FOLLOWING SETUP ON ALL NODES
 
 
-sudo setenforce 0
-
-sudo sed -i 's/^SELINUX=enforcing$/SELINUX=permissive/' /etc/selinux/config
-
-
 #Static IP configuration 
 sudo vi /etc/sysconfig/network-scripts/ifcfg-ens192
 
@@ -74,6 +69,11 @@ sudo echo "192.168.1.124 kube-hq-master-slt1
 192.168.1.146 kube-hq-node-slt3" >> /etc/hosts 
 
 cat /etc/hosts
+
+sudo setenforce 0
+
+sudo sed -i 's/^SELINUX=enforcing$/SELINUX=permissive/' /etc/selinux/config
+
 
 #Disable swap on all nodes
 
